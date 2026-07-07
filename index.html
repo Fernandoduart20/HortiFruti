@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hortifruti Delivery & Logística</title>
+    <link rel="stylesheet" href="style.css?v=2.0">
+</head>
+<body>
+
+    <header id="tela-inicial" class="fullscreen-bg">
+        <div class="overlay"></div>
+        <div class="logo-container" style="z-index: 2;">
+           
+        </div>
+        <nav class="menu-lateral" style="z-index: 2;">
+            <h2>Acessar como:</h2>
+            <button onclick="mudarPainel('login-fornecedor')">Fornecedor</button>
+            <button onclick="mudarPainel('login-admin')">Administrador</button>
+        </nav>
+    </header>
+
+    <div id="painel-login-fornecedor" class="autenticacao-container escondido">
+        <button class="btn-voltar" onclick="voltarInicio()">← Voltar</button>
+        <h2>Acesso do Fornecedor</h2>
+        <form onsubmit="autenticarUsuario(event, 'fornecedor')">
+            <label>E-mail Cadastrado:</label>
+            <input type="email" id="login-fornecedor-email" required placeholder="seuemail@provedor.com">
+            
+            <label>Senha:</label>
+            <input type="password" id="login-fornecedor-senha" required placeholder="••••••••">
+            
+            <button type="submit" class="btn-enviar">Entrar no Painel</button>
+        </form>
+        <div class="links-uteis-login">
+            <a href="#" onclick="mudarPainel('cadastro-fornecedor')">Quero me cadastrar</a> • 
+            <a href="#" onclick="fornecedorSolicitarResetSenha(event)">Esqueci minha senha</a>
+        </div>
+    </div>
+
+    <div id="painel-cadastro-fornecedor" class="autenticacao-container escondido">
+        <button class="btn-voltar" onclick="mudarPainel('login-fornecedor')">← Voltar</button>
+        <h2>Cadastro de Produtor</h2>
+        <form onsubmit="registrarFornecedor(event)">
+            <label>Nome Completo / Razão Social:</label>
+            <input type="text" id="cad-fornecedor-nome" required placeholder="Ex: Sítio São João ou João da Silva">
+            
+            <label>E-mail Corporativo:</label>
+            <input type="email" id="cad-fornecedor-email" required placeholder="nome@empresa.com">
+            
+            <label>Crie uma Senha:</label>
+            <input type="password" id="cad-fornecedor-senha" required minlength="6" placeholder="Mínimo 6 caracteres">
+            
+            <button type="submit" class="btn-enviar">Finalizar Cadastro</button>
+        </form>
+    </div>
+
+    <div id="painel-login-admin" class="autenticacao-container escondido">
+        <button class="btn-voltar" onclick="voltarInicio()">← Voltar</button>
+        <h2>Painel Administrativo</h2>
+        <form onsubmit="autenticarUsuario(event, 'admin')">
+            <label>E-mail Master:</label>
+            <input type="email" id="login-admin-email" required placeholder="admin@horti.com">
+            
+            <label>Senha de Acesso:</label>
+            <input type="password" id="login-admin-senha" required placeholder="••••••••">
+            
+            <button type="submit" class="btn-enviar">Entrar no Sistema</button>
+        </form>
+    </div>
+
+    <main id="painel-fornecedor" class="dashboard-container escondido">
+        <header class="topo-dashboard">
+            <div>
+                <h2>Painel do Produtor</h2>
+                <p>Bem-vindo, <span id="nome-fornecedor-logado" style="font-weight: bold; color: #2b6cb0;">-</span></p>
+            </div>
+            <button class="btn-logout" onclick="efetuarLogout()">Desconectar ⎋</button>
+        </header>
+
+        <nav class="admin-tabs">
+            <button id="btn-tab-forn-ofertar" class="tab-btn ativo" onclick="alternarAbaFornecedor('ofertar')">📋 Demandas e Vendas</button>
+            <button id="btn-tab-forn-logistica" class="tab-btn" onclick="alternarAbaFornecedor('logistica')">🚚 Ordens de Logística</button>
+            <button id="btn-tab-forn-config" class="tab-btn" onclick="alternarAbaFornecedor('config')">⚙️ Minha Conta</button>
+        </nav>
+
+        <div id="conteudo-forn-ofertar" class="aba-conteudo-forn">
+            <div class="painel-duplo">
+                <div class="card-painel">
+                    <h3>🛒 O que o Hortifruti está precisando comprar:</h3>
+                    <div class="tabela-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Ref</th>
+                                    <th>Produto Solicitado</th>
+                                    <th>Qtd Alvo</th>
+                                    <th>Preço Máx. Pago</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabela-demandas-fornecedor-corpo"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card-painel">
+                    <h3>💰 Lançar Proposta de Fornecimento</h3>
+                    <div id="alerta-sucesso-oferta" class="alerta-sucesso" style="display:none; background:#d4edda; color:#155724; padding:10px; margin-bottom:15px; border-radius:4px;">
+                        ✓ Proposta enviada! Aguardando avaliação do Administrador.
+                    </div>
+                    <form onsubmit="fornecedorEnviarOferta(event)">
+                        <label>Produto Selecionado / Digitado:</label>
+                        <input type="text" id="forn-oferta-produto" required placeholder="Selecione na tabela ao lado ou digite manualmente">
+                        
+                        <div style="display: flex; gap: 10px;">
+                            <div style="flex: 2;">
+                                <label>Quantidade que possui:</label>
+                                <input type="number" id="forn-oferta-qtd" step="any" required oninput="calcularTotalFornecedor()">
+                            </div>
+                            <div style="flex: 1;">
+                                <label>Unidade:</label>
+                                <select id="forn-oferta-unidade" required style="width: 100%; padding: 8px; border: 1px solid #cbd5e0; border-radius: 4px; background: white; height: 38px;">
+                                    <option value="KG">KG</option>
+                                    <option value="UN">UN</option>
+                                    <option value="CX">CX</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <label>Preço Unitário sugerido (R$):</label>
+                        <input type="number" id="forn-oferta-preco" step="0.01" required oninput="calcularTotalFornecedor()">
+
+                        <div style="margin: 15px 0; padding: 12px; background: #edf2f7; border-radius: 6px;">
+                            Valor Total do seu Lote: <span id="forn-total-calculado" style="font-weight: bold; color: #2f855a; float: right;">R$ 0,00</span>
+                        </div>
+
+                        <button type="submit" class="btn-enviar" style="background: #2b6cb0;">Enviar Lote para Análise</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card-painel" style="margin-top: 20px;">
+                <h3>📜 Histórico das Minhas Propostas Enviadas</h3>
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data/Hora</th>
+                                <th>Produto</th>
+                                <th>Quantidade</th>
+                                <th>Preço Unit.</th>
+                                <th>Valor Total</th>
+                                <th>Status da Avaliação</th>
+                                <th style="text-align:center;">Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-historico-ofertas-fornecedor"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="conteudo-forn-logistica" class="aba-conteudo-forn escondido">
+            <div class="card-painel">
+                <h3>📦 Minhas Ordens Logísticas Autorizadas</h3>
+                <p style="font-size:0.9rem; color:#666; margin-bottom:15px;">Os lotes abaixo foram aceitos pelo Centro de Distribuição. Realize o carregamento e entrega física.</p>
+                <div id="grid-pedidos-fornecedor-corpo" class="grid-pedidos"></div>
+            </div>
+        </div>
+
+        <div id="conteudo-forn-config" class="aba-conteudo-forn escondido">
+            <div class="card-painel" style="max-width: 500px; margin: 0 auto;">
+                <h3>⚙️ Configurações de Segurança</h3>
+                <p style="font-size:0.9rem; color:#666; margin-bottom:20px;">Gerencie as credenciais da sua conta de fornecedor.</p>
+                <button class="btn-enviar" style="background: #edf2f7; color:#2d3748; margin-bottom:10px; border:1px solid #cbd5e0;" onclick="fornecedorAlterarSenha()">Alterar Minha Senha</button>
+                <button class="btn-mini-excluir" style="width:100%; padding:10px; border-radius:6px;" onclick="fornecedorExcluirConta()">Excluir Minha Conta Permanentemente</button>
+            </div>
+        </div>
+    </main>
+
+    <main id="painel-admin" class="dashboard-container escondido">
+        <header class="topo-dashboard">
+            <div>
+                <h2>Central do Administrador</h2>
+                <p>Controle de Abastecimento Geral</p>
+            </div>
+            <button class="btn-logout" onclick="efetuarLogout()">Desconectar ⎋</button>
+        </header>
+
+        <nav class="admin-tabs">
+            <button id="btn-tab-adm-ofertas" class="tab-btn ativo" onclick="alternarAbaAdmin('ofertas')">📥 Analisar Ofertas</button>
+            <button id="btn-tab-adm-demandas" class="tab-btn" onclick="alternarAbaAdmin('demandas')">📝 Compras/Demandas</button>
+            <button id="btn-tab-adm-estoque" class="tab-btn" onclick="alternarAbaAdmin('estoque')">📦 Estoque Central</button>
+            <button id="btn-tab-adm-auditoria" class="tab-btn" onclick="alternarAbaAdmin('auditoria')">🔍 Auditoria (Logs)</button>
+            <button id="btn-tab-adm-fornecedores" class="tab-btn" onclick="alternarAbaAdmin('fornecedores')">👥 Fornecedores</button>
+            <button id="btn-tab-adm-chamados" class="tab-btn" onclick="alternarAbaAdmin('chamados')">
+                ⚠️ Alertas <span id="badge-alertas" class="badge-notificacao">0</span>
+            </button>
+        </nav>
+
+        <div id="alerta-sucesso-admin" class="alerta-sucesso" style="display:none; background:#2e7d32; color:white; padding:12px; margin-bottom:15px; border-radius:4px; font-weight:bold;"></div>
+
+        <div id="conteudo-admin-ofertas" class="aba-conteudo">
+            <div class="card-painel">
+                <h3>📥 Lotes Recebidos dos Produtores</h3>
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produtor</th>
+                                <th>Produto Oferecido</th>
+                                <th>Volume</th>
+                                <th>Preço Unit.</th>
+                                <th>Preço Total</th>
+                                <th style="text-align:center;">Decisão Comercial / Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-ofertas-admin-corpo"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="conteudo-admin-demandas" class="aba-conteudo escondido">
+            <div class="painel-duplo">
+                <div class="card-painel">
+                    <h3>📝 Publicar Nova Demanda de Compra</h3>
+                    <form onsubmit="adminCriarDemandaCompra(event)">
+                        <label>Nome do Produto:</label>
+                        <input type="text" id="adm-demanda-produto" required placeholder="Ex: Tomate Italiano, Banana Prata...">
+                        
+                        <div style="display:flex; gap:10px;">
+                            <div style="flex:2;">
+                                <label>Quantidade Alvo:</label>
+                                <input type="number" id="adm-demanda-qtd" step="any" required placeholder="Ex: 500">
+                            </div>
+                            <div style="flex:1;">
+                                <label>Unidade:</label>
+                                <select id="adm-demanda-unidade">
+                                    <option value="KG">KG</option>
+                                    <option value="UN">UN</option>
+                                    <option value="CX">CX</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <label>Preço Máximo de Compra Aceitável (R$):</label>
+                        <input type="number" id="adm-demanda-preco" step="0.01" required placeholder="Ex: 4.50">
+
+                        <button type="submit" class="btn-enviar">Disparar para os Fornecedores</button>
+                    </form>
+                </div>
+
+                <div class="card-painel">
+                    <h3>📋 Minhas Demandas de Compra Ativas</h3>
+                    <div class="tabela-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Produto</th>
+                                    <th>Qtd Desejada</th>
+                                    <th>Teto Preço</th>
+                                    <th style="text-align:center;">Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabela-demandas-admin-corpo"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="conteudo-admin-estoque" class="aba-conteudo escondido">
+            <div class="card-painel">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                    <h3>📦 Inventário Físico do Centro de Distribuição</h3>
+                    <button class="btn-mini-excluir" style="padding: 6px 15px;" onclick="adminZerarEstoque()">Zerar Inventário Completo</button>
+                </div>
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Quantidade em Estoque</th>
+                                <th>Unidade</th>
+                                <th>Custo Médio Ponderado</th>
+                                <th>Capital Imobilizado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-estoque-admin-corpo"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="conteudo-admin-auditoria" class="aba-conteudo escondido">
+            <div class="card-painel">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                    <h3>🔍 Log de Auditoria e Movimentações Físicas</h3>
+                    <button class="btn-mini-excluir" style="padding: 6px 15px;" onclick="adminLimparAuditoria()">Limpar Histórico de Logs</button>
+                </div>
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data/Hora</th>
+                                <th>Tipo de Evento</th>
+                                <th>Item</th>
+                                <th>Volume</th>
+                                <th>Custo Unit.</th>
+                                <th>Detalhe Origem/Destino</th>
+                                <th style="text-align:center;">Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-movimentacoes-corpo"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="conteudo-admin-fornecedores" class="aba-conteudo escondido">
+            <div class="card-painel">
+                <h3>👥 Gerenciamento de Produtores Cadastrados</h3>
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome / Razão Social</th>
+                                <th>E-mail</th>
+                                <th style="width: 320px; text-align: center;">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-fornecedores-admin-corpo"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="conteudo-admin-chamados" class="aba-conteudo escondido">
+            <div class="card-painel">
+                <h3>⚠️ Chamados para Reset de Senha Recebidos</h3>
+                <p style="font-size: 0.9rem; color: #666; margin-bottom: 15px;">Solicitações recebidas em tempo real via sistema.</p>
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data/Hora</th>
+                                <th>Fornecedor</th>
+                                <th>E-mail</th>
+                                <th style="width: 240px; text-align: center;">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-chamados-admin-corpo"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,687 @@
+/* ==========================================================================
+   CONFIGURAÇÕES GERAIS & DESIGN SYSTEM (MODERNO)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root {
+    --primary: #10b981;        /* Verde Esmeralda Moderno */
+    --primary-dark: #059669;   /* Verde Escuro para Hover */
+    --primary-light: #ecfdf5;  /* Fundo Verde Claro */
+    --bg-main: #f8fafc;        /* Cinza Claro Azulado (Estilo Dashboard Tailwind) */
+    --card-bg: #ffffff;
+    --text-main: #1e293b;      /* Grafite Escuro */
+    --text-muted: #64748b;     /* Cinza para textos secundários */
+    --border: #e2e8f0;         /* Linhas divisórias sutis */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.04), 0 4px 6px -4px rgba(0,0,0,0.04);
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+.escondido {
+    display: none !important;
+}
+
+/* ==========================================================================
+   TELA INICIAL (WELCOME SCREEN - MENU LADO A LADO)
+   ========================================================================== */
+.fullscreen-bg {
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.4)), url('Logomarca Hortifruti.png') no-repeat center center;
+    background-size: cover;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+}
+
+.logo-container {
+    z-index: 2;
+    margin-bottom: 40px;
+}
+
+.logo-container h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.05em;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.logo-container p {
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: #ffffff;
+    opacity: 0.95;
+    margin-top: 10px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.menu-lateral {
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 35px 40px;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: var(--shadow-lg);
+    max-width: 420px;
+    width: 100%;
+}
+
+.menu-lateral h2 {
+    color: #ffffff;
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.menu-lateral button {
+    width: 100%;
+    padding: 15px;
+    background-color: #ffffff;
+    color: var(--text-main);
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.menu-lateral button:last-child {
+    margin-bottom: 0;
+    background-color: var(--primary);
+    color: white;
+}
+
+.menu-lateral button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    background-color: #f8fafc;
+}
+
+.menu-lateral button:last-child:hover {
+    background-color: var(--primary-dark);
+}
+
+/* ==========================================================================
+   FORMULÁRIOS DE AUTENTICAÇÃO (LOGIN / CADASTRO REFORMULADO)
+   ========================================================================== */
+/* ==========================================================================
+   FORMULÁRIOS DE AUTENTICAÇÃO (LOGIN / CADASTRO - CORRIGIDO)
+   ========================================================================== */
+.autenticacao-container {
+    max-width: 520px; /* Mantém o tamanho expandido e imponente */
+    margin: 80px auto;
+    background: var(--card-bg);
+    padding: 50px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    text-align: left; /* Garante alinhamento padrão para os textos internos */
+}
+
+.autenticacao-container h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-top: 20px;
+    margin-bottom: 35px;
+    color: var(--text-main);
+    letter-spacing: -0.03em;
+    text-align: center;
+}
+
+/* Força o formulário a empilhar tudo verticalmente, mesmo sem DIVs separadoras */
+.autenticacao-container form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* Correção definitiva para os textos (E-mail / Senha) soltos no HTML */
+.autenticacao-container form,
+.autenticacao-container .input-grupo {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* Força as caixas de texto a irem para a linha de baixo e ganharem espaçamento */
+.autenticacao-container input, 
+.autenticacao-container select {
+    display: block;
+    width: 100%;
+    padding: 14px 18px;
+    margin-top: 8px;       /* Afasta a caixinha do seu respectivo texto */
+    margin-bottom: 24px;   /* Cria o recuo ideal antes de começar o próximo campo */
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background-color: #fafafa;
+    color: var(--text-main);
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+.autenticacao-container input:focus, 
+.autenticacao-container select:focus {
+    outline: none;
+    border-color: var(--primary);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+/* BOTÃO ENTRAR NO PAINEL: Isolado e com margens precisas */
+.autenticacao-container button[type="submit"],
+.autenticacao-container .btn-enviar {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    
+    /* Espaçamentos solicitados para afastar das duas áreas */
+    margin-top: 15px;      
+    margin-bottom: 40px;   
+    
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.autenticacao-container button[type="submit"]:hover,
+.autenticacao-container .btn-enviar:hover {
+    background-color: var(--primary-dark);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+/* Impedir que o botão "Voltar" estique incorretamente */
+.autenticacao-container .btn-voltar,
+.autenticacao-container button:not([type="submit"]):not(.btn-enviar) {
+    display: inline-block;
+    width: auto;
+    max-width: max-content;
+    padding: 8px 16px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.autenticacao-container .btn-voltar:hover,
+.autenticacao-container button:not([type="submit"]):not(.btn-enviar):hover {
+    background-color: #f1f5f9;
+    color: var(--text-main);
+}
+
+/* ÁREA INFERIOR DOS LINKS CENTRALIZADOS */
+.link-cadastro {
+    display: flex;
+    justify-content: center; /* Centraliza perfeitamente na horizontal */
+    flex-wrap: wrap;         /* Evita quebras feias */
+    gap: 12px;               /* Distância elegante entre um botão e outro */
+    border-top: 1px solid var(--border);
+    padding-top: 30px;
+}
+
+.link-cadastro a {
+    display: inline-block;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    font-size: 0.95rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Efeito Hover nos links centralizados */
+.link-cadastro a:hover {
+    color: var(--primary-dark);
+    background: var(--primary-light);
+    border-color: #a7f3d0;
+    transform: translateY(-3px); 
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.12); 
+}
+
+.link-cadastro a:active {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(16, 185, 129, 0.1);
+}
+
+/* ==========================================================================
+   LAYOUT DO DASHBOARD (HEADER & ESTRUTURA)
+   ========================================================================== */
+.dashboard-header {
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: var(--shadow-sm);
+}
+
+.dashboard-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+}
+
+.dashboard-header h2 span {
+    color: var(--primary);
+}
+
+.user-profile-bar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-profile-bar span {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+/* BOTÕES MODERNOS PAINEL */
+button.btn-primario, .btn-enviar {
+    background-color: var(--primary);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button.btn-primario:hover, .btn-enviar:hover {
+    background-color: var(--primary-dark);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-voltar, .btn-logout {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-voltar:hover, .btn-logout:hover {
+    background-color: #f1f5f9;
+    color: var(--text-main);
+    border-color: var(--text-muted);
+}
+
+/* ==========================================================================
+   SISTEMA DE ABAS (TABS)
+   ========================================================================== */
+.admin-tabs {
+    display: flex;
+    gap: 8px;
+    margin: 30px 4% 10px 4%;
+    background: #e2e8f0;
+    padding: 6px;
+    border-radius: var(--radius-md);
+    max-width: fit-content;
+}
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    padding: 10px 20px;
+    font-size: 0.925rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tab-btn:hover {
+    color: var(--text-main);
+}
+
+.tab-btn.ativo {
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   CARDS E SEÇÕES DO PAINEL
+   ========================================================================== */
+main {
+    padding: 20px 4% 60px 4%;
+}
+
+.card-painel {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+    margin-bottom: 30px;
+}
+
+.card-painel h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+}
+
+/* FORMULÁRIO DE PROPOSTAS INTERNO (MELHORADO) */
+.card-painel form {
+    display: block;
+    width: 100%;
+}
+
+/* Organização vertical do bloco de propostas */
+.card-painel .form-grupo {
+    display: block;
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.card-painel input[type="text"],
+.card-painel input[type="number"],
+.card-painel select {
+    display: block;
+    width: 100%;
+    max-width: 420px; /* Alinhamento elegante e sem esticar */
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: #ffffff;
+    font-size: 0.95rem;
+    margin-top: 8px;
+    color: var(--text-main);
+    transition: all 0.2s ease;
+}
+
+.card-painel input:focus, .card-painel select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    outline: none;
+}
+
+/* Layout cinza destacado para o Valor Total do lote */
+.card-painel div[style*="background"] {
+    background-color: #f1f5f9 !important;
+    padding: 16px 20px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    margin: 25px 0;
+    max-width: 420px;
+    border-left: 4px solid var(--primary);
+    color: var(--text-main);
+}
+
+/* Botão de envio integrado ao Design System */
+.card-painel .btn-enviar-lote, 
+.card-painel button[type="submit"] {
+    display: block;
+    padding: 12px 24px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: white;
+    background-color: #0284c7; /* Mantido o azul de ação logística */
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.card-painel .btn-enviar-lote:hover,
+.card-painel button[type="submit"]:hover {
+    background-color: #0369a1;
+    box-shadow: var(--shadow-md);
+}
+
+/* GRID LAYOUT PARA DOIS COMPONENTES LADO A LADO */
+.painel-duplo {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .painel-duplo {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   TABELAS DESIGN REFORMULADO (ESTILO SaaS)
+   ========================================================================== */
+.tabela-container {
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.925rem;
+}
+
+th {
+    background-color: #f1f5f9;
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 14px 18px;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-main);
+    background-color: var(--card-bg);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background-color: #fafafa;
+}
+
+/* ELEMENTOS DE TEXTO E HIGHLIGHTS DENTRO DE TABELAS */
+mark {
+    background-color: #d1fae5;
+    color: #065f46;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+code {
+    background-color: #f1f5f9;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    color: #e21d48;
+}
+
+/* ==========================================================================
+   BOTÕES DE AÇÃO INTERNOS (MINI-ACTIONS)
+   ========================================================================== */
+.btn-mini-excluir {
+    background-color: #fee2e2;
+    color: #ef4444;
+    border: none;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-mini-excluir:hover {
+    background-color: #ef4444;
+    color: white;
+}
+
+/* ==========================================================================
+   GRID LOGÍSTICO (ORDENS DE EMBARQUE DO FORNECEDOR)
+   ========================================================================== */
+.grid-cards-confirmacao {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.card-confirmacao {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+    border-left: 5px solid var(--primary);
+}
+
+.card-confirmacao:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ==========================================================================
+   ALERTAS E NOTIFICAÇÕES (BADGES VISUAIS)
+   ========================================================================== */
+.caixa-alerta-sucesso {
+    background-color: #ecfdf5;
+    border: 1px solid #10b981;
+    color: #065f46;
+    padding: 16px;
+    border-radius: var(--radius-md);
+    margin-bottom: 20px;
+    font-weight: 500;
+    display: none;
+    box-shadow: var(--shadow-sm);
+}
+
+#badge-alertas {
+    background-color: #ef4444;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 7px;
+    font-size: 0.75rem;
+    margin-left: 6px;
+    font-weight: bold;
+    display: none;
+    vertical-align: middle;
+    animation: pulsarBadge 2s infinite;
+}
+
+@keyframes pulsarBadge {
+    0 { transform: scale(1); }
+    50% { transform: scale(1.15); box-shadow: 0 0 12px rgba(239, 68, 68, 0.5); }
+    100% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   PAINEL DE REDEFINIÇÃO DE SENHAS
+   ========================================================================== */
+.botoes-acoes-chamado {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-chamado-autorizar, .btn-chamado-recusar {
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-chamado-autorizar {
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+.btn-chamado-autorizar:hover {
+    background-color: var(--primary);
+    color: white;
+}
+
+.btn-chamado-recusar {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.btn-chamado-recusar:hover {
+    background-color: #ef4444;
+    color: white;
+}
+
+.badge-info-senha {
+    background: rgba(0,0,0,0.06);
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-family: monospace;
+    margin-left: 4px;
+}
